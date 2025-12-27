@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+.editor-metrics {
+  /* Fonte */
+  font-family: 'JetBrains Mono', monospace; /* Fallback para monospace do sistema */
+  font-size: 16px;
+  line-height: 1.6; /* Use número puro (ex: 1.5 ou 1.6), evite 'px' aqui para responsividade */
+  letter-spacing: 0px;
+
+  /* Espaçamento - Tem que ser igual no box e no textarea */
+  padding: 24px; 
+  box-sizing: border-box;
+
+  /* Comportamento de Texto */
+  white-space: pre-wrap;       /* Respeita quebras de linha e espaços */
+  word-wrap: break-word;       /* Quebra palavras longas se necessário */
+  overflow-wrap: break-word;   /* Sinônimo moderno */
+  
+  /* Reset de Textarea */
+  border: none;
+  margin: 0;
+  outline: none;
+  width: 100%;
+}

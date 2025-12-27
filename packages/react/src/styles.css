@@ -1,0 +1,42 @@
+/* CSS Funcional: Obrigatório para o alinhamento */
+.he_container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.he_backdrop,
+.he_textarea {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: none;
+  box-sizing: border-box;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  background: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+.he_backdrop {
+  z-index: 0;
+  pointer-events: none;
+}
+
+.he_textarea {
+  z-index: 1;
+  color: transparent;
+  caret-color: black;
+  resize: none;
+  outline: none;
+}
+
+.he_token_base {
+  opacity: 0.4;
+}
