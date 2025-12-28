@@ -20,9 +20,12 @@ importers:
 
   examples/react-demo:
     dependencies:
-      '@pluie/highlighted-editor-react':
+      '@pluie/editor-core':
         specifier: workspace:*
-        version: link:../../packages/react
+        version: link:../../packages/editor-core
+      '@pluie/editor-react':
+        specifier: workspace:*
+        version: link:../../packages/editor-react
       react:
         specifier: ^19.2.0
         version: 19.2.3
@@ -77,7 +80,7 @@ importers:
     dependencies:
       '@pluie/highlighted-editor-vanilla':
         specifier: workspace:*
-        version: link:../../packages/vanilla
+        version: link:../../packages/editor-vanilla
     devDependencies:
       typescript:
         specifier: ~5.9.3
@@ -88,9 +91,12 @@ importers:
 
   examples/vue-demo:
     dependencies:
-      '@pluie/highlighted-editor-vue':
+      '@pluie/editor-core':
         specifier: workspace:*
-        version: link:../../packages/vue
+        version: link:../../packages/editor-core
+      '@pluie/editor-vue':
+        specifier: workspace:*
+        version: link:../../packages/editor-vue
       tailwindcss:
         specifier: ^4.1.18
         version: 4.1.18
@@ -120,7 +126,11 @@ importers:
         specifier: ^3.1.4
         version: 3.2.1(typescript@5.9.3)
 
-  packages/core:
+  packages/editor-core:
+    dependencies:
+      '@pluie/parser':
+        specifier: workspace:*
+        version: link:../parser
     devDependencies:
       tsup:
         specifier: ^8.0.0
@@ -128,15 +138,15 @@ importers:
       typescript:
         specifier: ^5.3.0
         version: 5.9.3
-      vitest:
-        specifier: ^1.0.0
-        version: 1.6.1(@types/node@24.10.4)(lightningcss@1.30.2)
 
-  packages/react:
+  packages/editor-react:
     dependencies:
-      '@pluie/highlighted-editor-core':
+      '@pluie/editor-core':
         specifier: workspace:*
-        version: link:../core
+        version: link:../editor-core
+      '@pluie/parser':
+        specifier: workspace:*
+        version: link:../parser
     devDependencies:
       '@types/react':
         specifier: ^18.2.0
@@ -169,11 +179,11 @@ importers:
         specifier: ^1.8.27
         version: 1.8.27(typescript@5.9.3)
 
-  packages/vanilla:
+  packages/editor-vanilla:
     dependencies:
-      '@pluie/highlighted-editor-core':
+      '@pluie/parser':
         specifier: workspace:*
-        version: link:../core
+        version: link:../parser
     devDependencies:
       tsup:
         specifier: ^8.0.0
@@ -182,11 +192,14 @@ importers:
         specifier: ^5.3.0
         version: 5.9.3
 
-  packages/vue:
+  packages/editor-vue:
     dependencies:
-      '@pluie/highlighted-editor-core':
+      '@pluie/editor-core':
         specifier: workspace:*
-        version: link:../core
+        version: link:../editor-core
+      '@pluie/parser':
+        specifier: workspace:*
+        version: link:../parser
     devDependencies:
       '@vitejs/plugin-vue':
         specifier: ^4.6.2
@@ -209,6 +222,18 @@ importers:
       vue-tsc:
         specifier: ^3.2.1
         version: 3.2.1(typescript@5.9.3)
+
+  packages/parser:
+    devDependencies:
+      tsup:
+        specifier: ^8.0.0
+        version: 8.5.1(@microsoft/api-extractor@7.55.2(@types/node@24.10.4))(jiti@2.6.1)(postcss@8.5.6)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.3.0
+        version: 5.9.3
+      vitest:
+        specifier: ^1.0.0
+        version: 1.6.1(@types/node@24.10.4)(lightningcss@1.30.2)
 
 packages:
 

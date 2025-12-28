@@ -12,7 +12,8 @@
   "dependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "@pluie/highlighted-editor-react": "workspace:*",
+    "@pluie/editor-core": "workspace:*",
+    "@pluie/editor-react": "workspace:*",
     "tailwindcss": "^4.1.18"
   },
   "devDependencies": {

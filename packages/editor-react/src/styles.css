@@ -1,0 +1,29 @@
+/* styles.css */
+
+.liz-editor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.liz-editor-backdrop,
+.liz-editor-textarea {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font: inherit;
+  padding: inherit;
+}
+
+.liz-editor-backdrop {
+  pointer-events: none;
+  z-index: 0;
+}
+
+.liz-editor-textarea {
+  background: transparent;
+  resize: none;
+  z-index: 1;
+}

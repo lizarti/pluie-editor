@@ -1,4 +1,4 @@
-import { HighlightedEditor, type ParserConfig } from '@pluie/highlighted-editor-vanilla'
+import { HighlightedEditor, type ParserConfig } from '../../../packages/editor-vanilla/dist'
 
 const emailConfig = {
   prefix: '{{',
@@ -54,7 +54,9 @@ const emailConfig = {
   ]
 } as const satisfies ParserConfig
 
-const editor = new HighlightedEditor<typeof emailConfig['grammar']>('#he-editor', emailConfig)
+const initialText = `Teste {{ fruit (O nome da fruta) [Maçã, Laranja, Morango] }}`;
+
+const editor = new HighlightedEditor<typeof emailConfig['grammar']>('#he-editor', emailConfig, initialText)
 
 editor.onInput = ((_value, tokens) => {
   const actionsAmount = tokens[0].properties.action?.length || 0
