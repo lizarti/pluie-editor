@@ -59,6 +59,7 @@ const emailConfig = {
           outline: '2px solid #db2777'
         }
       },
+      onMatch: 'continue',
       extract: (value: string) => value.split(',').map(v => v.trim())
     },
     {
@@ -90,7 +91,7 @@ const emailConfig = {
 
 // Texto inicial para demonstração
 // const initialText = `Teste {{ fruit (O nome da fruta) [Maçã, Laranja, Morango] }}`;
-const initialText = `{{ number [1, 2, 3] [4, 5, 6]! }} é um número maior que {{ threshold=1500 }} | (Altere o valor para ver a cor mudar)`;
+const initialText = '{{ number [1, 2, 3] [4, 5, 6]! }}';
 
 function App() {
   const editor = useMemo(() => new EditorCore(

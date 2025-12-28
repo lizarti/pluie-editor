@@ -11,6 +11,7 @@ export type GrammarRule<Name extends string = string, Extracted = unknown, Plugi
   start: string | RegExp
   end?: string | RegExp
   plugin?: Record<string, PluginConfig>
+  onMatch?: 'stop' | 'continue' // 'stop': break after match, 'continue': try next rules
   extract?: (raw: string) => Extracted
 }
 
